@@ -1,0 +1,169 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Gouthami Lokare — Independent AI Product Builder</title>
+<style>
+:root{color-scheme:dark;--bg:#03040a;--ink:#f5f3ff;--mut:#b4b1c8;--a:#a98aff;--b:#63e9f5;--c:#ff7a59;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Space Grotesk",system-ui,Arial,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;transition:filter 1.2s}
+body.twist #gl{filter:hue-rotate(150deg) saturate(1.6)}
+.grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.09;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr .6s steps(5) infinite}
+@keyframes gr{0%{transform:translate(0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(3%,3%)}}
+.vig{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 150px 40px #000b}
+.bar{position:fixed;left:0;right:0;height:9vh;background:#000;z-index:60;transition:height 1.2s .2s}.bar.t{top:0}.bar.b{bottom:0}body.ready .bar{height:0}
+#prog{position:fixed;top:0;left:0;height:3px;z-index:30;background:linear-gradient(90deg,var(--b),var(--a),var(--c));box-shadow:0 0 16px var(--a)}
+#glow{position:fixed;width:360px;height:360px;margin:-180px 0 0 -180px;border-radius:50%;background:radial-gradient(#a98aff30,transparent 65%);z-index:1;pointer-events:none;left:50%;top:50%}
+#flash{position:fixed;inset:0;background:#fff;z-index:90;opacity:0;pointer-events:none}
+/* intro */
+#intro{position:fixed;inset:0;z-index:80;background:#000;display:grid;place-items:center;text-align:center;transition:opacity 1s,visibility 1s;cursor:pointer;padding:0 6%}
+#intro.off{opacity:0;visibility:hidden}
+#boot{font:13px/1.9 ui-monospace,Menlo,monospace;color:#7ff5c3;letter-spacing:2px;min-height:90px}
+#introName{font-size:clamp(34px,9vw,120px);font-weight:700;letter-spacing:-.04em;line-height:1;margin-top:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:0 .25em}
+#introName span{display:inline-block;opacity:0;transform:translateY(40px) scale(1.6);filter:blur(14px)}
+#introName.go span{animation:ltr .7s forwards}
+@keyframes ltr{to{opacity:1;transform:none;filter:none}}
+.skip{position:absolute;bottom:12vh;font-size:11px;letter-spacing:3px;color:#777}
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:16px 6%;background:#03040a99;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff18}
+nav strong{letter-spacing:.2em;font-size:15px}nav a{margin-left:22px;font-size:14px;color:var(--mut)}nav a:hover{color:#fff}
+main,footer{position:relative;z-index:4}
+section{padding:110px 7%;max-width:1400px;margin:auto;position:relative}
+h2{font-size:clamp(38px,6vw,84px);line-height:1;letter-spacing:-.05em;margin:12px 0 40px;text-shadow:0 4px 40px #000}
+h3{font-size:24px;line-height:1.2;margin:.4em 0}
+p{color:var(--mut);max-width:640px}
+.eyebrow{font:12px ui-monospace,Menlo,monospace;letter-spacing:.25em;color:var(--b);text-transform:uppercase}
+.grad{background:linear-gradient(100deg,#fff,var(--a) 45%,var(--b) 80%,var(--c));background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200% center}}
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.name{font-size:clamp(46px,11.5vw,190px);font-weight:700;line-height:.88;letter-spacing:-.06em;margin:18px 0 10px;position:relative;text-transform:uppercase;text-shadow:0 0 60px #a98aff66;cursor:pointer;width:fit-content}
+.name .l2{display:block;color:transparent;-webkit-text-stroke:2px #fff;text-shadow:none}
+.name:hover .l2,body.glitch .name .l2{-webkit-text-stroke-color:var(--b)}
+.name::before,.name::after{content:attr(data-t);position:absolute;inset:0;white-space:pre-line;opacity:0;mix-blend-mode:screen}
+.name::before{color:#ff2d7a;transform:translate(-4px,0)}.name::after{color:#2de2ff;transform:translate(4px,0)}
+body.glitch .name::before,body.glitch .name::after{opacity:.9;animation:gl .25s steps(2) infinite}
+@keyframes gl{0%{clip-path:inset(10% 0 70% 0)}50%{clip-path:inset(60% 0 10% 0)}100%{clip-path:inset(30% 0 40% 0)}}
+body.glitch main{animation:jit .12s infinite}@keyframes jit{50%{transform:translate(3px,-2px) skewX(1deg)}}
+.role{font-size:clamp(18px,2.6vw,32px);color:#fff;min-height:1.5em}.role b{color:var(--b);font-weight:500}.cur{display:inline-block;width:2px;height:1em;background:var(--b);margin-left:3px;vertical-align:-.15em;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.btn{display:inline-block;padding:14px 26px;border:1px solid var(--a);border-radius:50px;background:var(--a);color:#100b20;font-weight:700;cursor:pointer;margin:14px 12px 0 0;transition:transform .2s,box-shadow .2s}.btn:hover{transform:translateY(-3px);box-shadow:0 10px 40px #a98aff88}.btn.sec{background:transparent;color:#fff}
+.scrollcue{position:absolute;bottom:30px;left:7%;font:11px ui-monospace,monospace;letter-spacing:.3em;color:var(--mut)}
+.strip{border-block:1px solid #ffffff22;padding:18px 0;overflow:hidden;white-space:nowrap;background:#080a14aa;backdrop-filter:blur(10px);position:relative;z-index:4}
+.strip div{display:inline-block;animation:mq 28s linear infinite;font:12px ui-monospace,monospace;letter-spacing:.3em;color:var(--mut)}@keyframes mq{to{transform:translateX(-50%)}}
+.chapter{position:absolute;right:7%;top:40px;font:11px ui-monospace,monospace;letter-spacing:.3em;color:#a99fbd}
+/* tiles */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;perspective:1200px}
+.tile{position:relative;border:1px solid #ffffff22;border-radius:22px;padding:30px;background:linear-gradient(145deg,#1b1630c4,#080b17dd);backdrop-filter:blur(14px);box-shadow:0 20px 80px #0007;transition:transform .15s,border-color .3s;transform-style:preserve-3d;overflow:hidden}
+.tile::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0),#ffffff1c,transparent 60%);pointer-events:none}
+.tile:hover{border-color:var(--a)}
+.visual{height:170px;border-radius:14px;display:grid;place-items:center;margin-bottom:18px;transform:translateZ(40px);background:radial-gradient(ellipse at 40% 45%,var(--v1,#6943a8),#18142b 50%,#090a14 85%)}
+.visual span{font-size:68px;filter:drop-shadow(0 0 22px #fff8);animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-10px) rotate(8deg)}}
+.num{font:12px ui-monospace,monospace;color:var(--a);letter-spacing:.15em;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips span{border:1px solid #ffffff2a;padding:4px 12px;border-radius:30px;font-size:12px;color:#cdc6e2}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:20px}.steps div{border-top:2px solid var(--a);padding-top:18px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start}
+form{display:grid;gap:12px}input,textarea,select{width:100%;background:#12111cdd;color:#fff;border:1px solid #ffffff30;border-radius:12px;padding:14px}input:focus,textarea:focus,select:focus{outline:2px solid var(--b);outline-offset:1px}textarea{min-height:130px}
+.status{color:var(--a);font-size:13px}
+footer{padding:30px 7%;border-top:1px solid #ffffff22;color:var(--mut);font-size:13px;background:#03040acc}
+/* controls */
+.ctl{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:50;border-radius:30px;padding:10px 18px;cursor:pointer;font-size:12px;color:#fff;border:1px solid #ffffff40;background:#0b1021dd}
+#motion{right:18px}#twistBtn{left:18px;border-color:#ff7a59;background:#2a0f0fdd;animation:pl 2s infinite}
+@keyframes pl{50%{box-shadow:0 0 24px #ff7a59}}
+#toast{position:fixed;left:50%;top:22%;transform:translateX(-50%) scale(.9);z-index:70;font-size:clamp(20px,4vw,44px);font-weight:700;text-align:center;opacity:0;pointer-events:none;transition:.4s;text-shadow:0 0 30px #000;width:min(90%,900px)}#toast.show{opacity:1;transform:translateX(-50%) scale(1)}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s}.reveal.v{opacity:1;transform:none}
+@media(max-width:760px){nav a{margin-left:12px;font-size:12px}.grid,.contact{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}section{padding:70px 6%}.name{-webkit-text-stroke-width:1px}.name .l2{-webkit-text-stroke-width:1.5px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style></head><body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="glow"></div><div class="vig"></div><div class="grain"></div><div class="bar t"></div><div class="bar b"></div><div id="prog"></div><div id="flash"></div><div id="toast" role="status"></div>
+<div id="intro"><div><div id="boot"></div><div id="introName" aria-label="Gouthami Lokare"></div></div><div class="skip">CLICK TO SKIP</div></div>
+<button class="ctl" id="twistBtn">⚠ Do not press</button><button class="ctl" id="motion" aria-pressed="false">Pause motion</button>
+<nav><strong>GL<span style="color:var(--a)">.</span></strong><div><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact ↗</a></div></nav>
+<main>
+<section class="hero"><div class="eyebrow">Independent AI product builder · Karnataka, India</div>
+<h1 class="name" id="name" data-t="GOUTHAMI&#10;LOKARE">Gouthami<span class="l2">Lokare</span></h1>
+<div class="role">I turn ideas into <b id="role"></b><span class="cur"></span></div>
+<p style="margin-top:18px">I design and build AI-powered applications, intelligent workflows and digital products for people with ambitious ideas.</p>
+<div><a class="btn" href="#contact">Build with me ↗</a><a class="btn sec" href="#work">Explore work</a></div>
+<div class="scrollcue">SCROLL TO FLY THROUGH ↓</div></section>
+<div class="strip"><div id="mq"></div></div>
+<section id="work"><div class="chapter">CHAPTER 01 / CREATION</div><div class="eyebrow">Selected work</div><h2>Built with <span class="grad">purpose.</span></h2><div class="grid">
+<article class="tile"><div class="visual"><span>◉</span></div><p class="num">PRIVATE CLIENT PROJECT</p><h3>AquaCore AI</h3><p>A private swim coaching application designed around an athlete's requirements, with contextual AI assistance, training records and video analysis features.</p><div class="chips"><span>Figma</span><span>AI-assisted development</span><span>Product design</span></div></article>
+<article class="tile"><div class="visual" style="--v1:#18a3c0"><span>⌘</span></div><p class="num">WORKING PROTOTYPE</p><h3>AI Visual IT Tutor</h3><p>An educational workflow connecting a custom interface, Gemini, n8n webhooks and PostgreSQL to generate and store learning content.</p><div class="chips"><span>n8n</span><span>Gemini</span><span>PostgreSQL</span></div></article>
+<article class="tile"><div class="visual" style="--v1:#c0457f"><span>✳</span></div><p class="num">PRODUCT PROTOTYPE</p><h3>IdeaRoast AI</h3><p>A startup validation concept that examines ideas through investor, founder, technical and customer perspectives.</p><div class="chips"><span>AI workflows</span><span>Product strategy</span></div></article>
+<article class="tile"><div class="visual" style="--v1:#3f7fd0"><span>◎</span></div><p class="num">PRODUCT CONCEPT</p><h3>AI Radar</h3><p>A mobile-first AI news discovery concept with content classification, summarization, ranking and personalized interactions.</p><div class="chips"><span>AI pipeline design</span><span>UX</span></div></article></div></section>
+<section id="services"><div class="chapter">CHAPTER 02 / CAPABILITIES</div><div class="eyebrow">Services</div><h2>What we can <span class="grad">build.</span></h2><div class="grid">
+<article class="tile"><h3>AI-powered applications</h3><p>Custom AI assistants, LLM integrations and intelligent product prototypes.</p></article>
+<article class="tile"><h3>Workflow automation</h3><p>Connect APIs, databases and n8n workflows to reduce repetitive manual tasks.</p></article>
+<article class="tile"><h3>Full-stack applications</h3><p>Responsive interfaces, backend APIs, authentication and database integration.</p></article>
+<article class="tile"><h3>UI/UX &amp; rapid prototyping</h3><p>Translate ideas into Figma designs and interactive MVPs ready for feedback.</p></article></div></section>
+<section id="about"><div class="chapter">CHAPTER 03 / ORIGIN</div><div class="eyebrow">The builder</div><h2>Curiosity meets <span class="grad">execution.</span></h2>
+<p>I'm a Computer Science graduate and independent developer based in Karnataka, India. My approach combines product thinking, interface design and AI-assisted engineering. I enjoy turning practical problems into useful software and learning the technologies needed to make it work.</p>
+<div class="chips" style="margin:22px 0"><span>Python</span><span>JavaScript</span><span>React</span><span>REST APIs</span><span>SQL</span><span>n8n</span><span>Figma</span><span>Git</span></div>
+<p>Open-source contributor to OpenSSF's cve-bin-tool.</p><h3 style="margin-top:40px">From idea to delivery</h3>
+<div class="steps"><div><span class="num">01</span><h3>Discover</h3><p>Understand the problem and goals.</p></div><div><span class="num">02</span><h3>Design</h3><p>Shape the experience and scope.</p></div><div><span class="num">03</span><h3>Build</h3><p>Implement and test the solution.</p></div><div><span class="num">04</span><h3>Deliver</h3><p>Review, refine and hand over.</p></div></div></section>
+<section id="contact" class="contact"><div class="chapter">CHAPTER 04 / FIRST CONTACT</div><div><div class="eyebrow">Start a project</div><h2>Let's make<br><span class="grad">something real.</span></h2><p>Tell me what you're building. Let's discuss the problem, scope and the right way forward.</p><a href="mailto:gouthamilokaree@gmail.com" class="grad" style="font-size:20px">gouthamilokaree@gmail.com ↗</a></div>
+<form id="enquiry"><input name="name" placeholder="Your name" aria-label="Your name" required><input name="email" type="email" placeholder="Your email" aria-label="Your email" required><select name="service" aria-label="Service"><option>AI application</option><option>Workflow automation</option><option>Full-stack development</option><option>UI/UX &amp; prototyping</option><option>Other</option></select><textarea name="details" placeholder="Tell me about your project" aria-label="Project details" required></textarea><button class="btn" type="submit">Prepare project enquiry ↗</button><div class="status" id="status">Opens your email app with a prepared message.</div></form></section>
+</main><footer>© 2026 Gouthami Lokare · Independent AI Product Builder</footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let paused=rm;
+// ---------- intro ----------
+const introEl=$('#intro'),bootEl=$('#boot'),nm=$('#introName');
+'Gouthami Lokare'.split(' ').forEach((w,wi)=>{const s=document.createElement('div');[...w].forEach((ch,i)=>{const x=document.createElement('span');x.textContent=ch;x.style.animationDelay=(wi*.6+i*.07)+'s';s.appendChild(x)});s.style.display='flex';nm.appendChild(s)});
+let done=false;function endIntro(){if(done)return;done=true;introEl.classList.add('off');document.body.classList.add('ready');warp=1}
+const lines=['> BOOTING IMAGINATION ENGINE...','> LOADING 4 PROJECTS, 1 BLACK HOLE...','> ONE BUILDER DETECTED.'];
+if(rm){endIntro()}else{let li=0,ci=0;(function type(){if(done)return;if(li<lines.length){bootEl.textContent=lines.slice(0,li).join('\n')+(li?'\n':'')+lines[li].slice(0,ci++);bootEl.style.whiteSpace='pre';if(ci>lines[li].length){li++;ci=0;setTimeout(type,250)}else setTimeout(type,22)}else{nm.classList.add('go');setTimeout(()=>{if(!done){$('#flash').style.transition='opacity .1s';$('#flash').style.opacity=.8;setTimeout(()=>{$('#flash').style.transition='opacity 1s';$('#flash').style.opacity=0;endIntro()},100)}},2000)}})()}
+introEl.onclick=endIntro;
+// ---------- 3D ----------
+let warp=0;const cv=$('#gl'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,1.6));
+const S=new THREE.Scene();S.fog=new THREE.FogExp2(0x03040a,.0042);const cam=new THREE.PerspectiveCamera(60,1,.1,1200);
+function sz(){R.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}sz();addEventListener('resize',sz);
+const add=THREE.AdditiveBlending,mob=()=>innerWidth<760;
+function pts(n,fn,size,op){const p=new Float32Array(n*3),c=new Float32Array(n*3);for(let i=0;i<n;i++){const r=fn(i);p.set(r.p,i*3);c.set(r.c,i*3)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));return new THREE.Points(g,new THREE.PointsMaterial({size,vertexColors:true,transparent:true,opacity:op,blending:add,depthWrite:false}))}
+const col=new THREE.Color();
+const stars=pts(3500,()=>{const r=60+Math.random()*500,t=Math.random()*6.28,u=Math.acos(2*Math.random()-1);col.setHSL(.55+Math.random()*.2,.5,.75);return{p:[r*Math.sin(u)*Math.cos(t),r*Math.sin(u)*Math.sin(t)*.7,-Math.random()*700+80],c:[col.r,col.g,col.b]}},1.4,.9);S.add(stars);
+// black hole
+const BH=new THREE.Group();S.add(BH);
+BH.add(new THREE.Mesh(new THREE.SphereGeometry(5,48,48),new THREE.MeshBasicMaterial({color:0})));
+const ring=new THREE.Mesh(new THREE.TorusGeometry(5.3,.16,16,120),new THREE.MeshBasicMaterial({color:0xf2deff}));BH.add(ring);
+const disk=pts(9000,()=>{const r=7+Math.pow(Math.random(),1.6)*18,a=Math.random()*6.28,k=1-(r-7)/18;col.setHSL(.02+k*.1+(k<.3?.5:0),1,.45+k*.35);return{p:[Math.cos(a)*r,(Math.random()-.5)*.9*(r/14),Math.sin(a)*r],c:[col.r,col.g,col.b]}},.32,.95);
+const dg=new THREE.Group();dg.add(disk);dg.rotation.x=.38;BH.add(dg);
+const halo=pts(1,()=>({p:[0,0,0],c:[1,.7,1]}),38,.25);BH.add(halo);
+BH.position.set(11,0,-10);
+// gates & shapes along the flight path
+const gates=[],shp=[];
+for(let i=0;i<9;i++){const m=new THREE.Mesh(new THREE.TorusGeometry(14+(i%3)*2,.12,8,90),new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(.5+i*.07,.9,.6),transparent:true,opacity:.75,blending:add}));m.position.set(Math.sin(i*1.3)*8,Math.cos(i*1.7)*4,-45-i*38);m.rotation.z=i;S.add(m);gates.push(m)}
+const geos=[new THREE.IcosahedronGeometry(1,0),new THREE.OctahedronGeometry(1,0),new THREE.TorusKnotGeometry(.7,.22,70,8)];
+for(let i=0;i<26;i++){const m=new THREE.Mesh(geos[i%3],new THREE.MeshBasicMaterial({color:new THREE.Color().setHSL(Math.random(),.8,.65),wireframe:true,transparent:true,opacity:.7}));const s=1.5+Math.random()*3.5;m.scale.setScalar(s);m.position.set((Math.random()-.5)*60,(Math.random()-.5)*30,-30-Math.random()*340);m.userData.v=[Math.random()*.01,Math.random()*.01];S.add(m);shp.push(m)}
+// core crystal at the end
+const core=new THREE.Mesh(new THREE.IcosahedronGeometry(7,1),new THREE.MeshBasicMaterial({color:0x63e9f5,wireframe:true,transparent:true,opacity:.9,blending:add}));core.position.set(0,0,-420);S.add(core);
+// ---------- input / loop ----------
+let mx=0,my=0,sx=0,sy=0,sp=0,T=0,last=0,hue=0;
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;const g=$('#glow');g.style.left=e.clientX+'px';g.style.top=e.clientY+'px'});
+$('#motion').onclick=function(){paused=!paused;this.textContent=paused?'Play motion':'Pause motion';this.setAttribute('aria-pressed',paused)};
+function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-last)/1000||.016);last=t;if(!paused)T+=dt;
+const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);sp+=((scrollY/max)-sp)*.06;$('#prog').style.width=(scrollY/max*100)+'%';
+sx+=(mx-sx)*.04;sy+=(my-sy)*.04;
+const path=sp*400;cam.position.z=30-path+Math.sin(T*.3)*.8;cam.position.x=sx*8+Math.sin(sp*9)*7;cam.position.y=-sy*5+Math.cos(sp*7)*3;
+cam.rotation.z=-sx*.12+Math.sin(sp*9)*.08;cam.lookAt(cam.position.x*.4+(mob()?0:0),cam.position.y*.4,cam.position.z-40);
+warp*=.94;cam.fov=60+warp*55+Math.sin(sp*20)*2;cam.updateProjectionMatrix();
+BH.position.x=mob()?3:11;BH.position.y=mob()?-6:0;
+disk.rotation.y=T*.35;dg.rotation.z=Math.sin(T*.2)*.1;halo.material.opacity=.2+Math.sin(T*2)*.06;ring.rotation.z=T*.4;
+stars.rotation.z=T*.01;gates.forEach((g,i)=>{g.rotation.z+=.003*(i%2?1:-1)});
+shp.forEach(m=>{if(!paused){m.rotation.x+=m.userData.v[0];m.rotation.y+=m.userData.v[1]}});core.rotation.y=T*.5;core.rotation.x=T*.3;
+const h=(sp*.7+hue)%1;document.documentElement.style.setProperty('--a','hsl('+(260-sp*60)+',100%,76%)');
+R.render(S,cam)}requestAnimationFrame(loop);
+// ---------- UI ----------
+const roles=['intelligent products.','AI-powered apps.','automated workflows.','something real.'];let ri=0,rc=0,del=false;const re=$('#role');
+(function tw(){const w=roles[ri];re.textContent=w.slice(0,rc);if(!del&&rc<w.length)rc++;else if(!del){del=true;return setTimeout(tw,1400)}else if(rc>0)rc--;else{del=false;ri=(ri+1)%roles.length}setTimeout(tw,del?30:70)})();
+const mq=['AI APPLICATIONS','AUTOMATION','FULL-STACK','PRODUCT DESIGN','UI/UX','LLM INTEGRATIONS'];$('#mq').textContent=Array(8).fill(mq.join('   /   ')).join('   /   ');
+document.querySelectorAll('.tile').forEach(t=>{t.addEventListener('pointermove',e=>{const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;t.style.transform='rotateY('+((x-.5)*14)+'deg) rotateX('+((.5-y)*14)+'deg)';t.style.setProperty('--mx',x*100+'%');t.style.setProperty('--my',y*100+'%')});t.addEventListener('pointerleave',()=>t.style.transform='')});
+if(!rm){const ob=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('v');ob.unobserve(e.target)}}),{threshold:.1});document.querySelectorAll('section:not(.hero) h2,.tile,.steps').forEach(el=>{el.classList.add('reveal');ob.observe(el)})}
+// ---------- the plot twist ----------
+const toast=$('#toast'),tw2=['PLOT TWIST: the portfolio is the demo.','You pressed it. Of course you did.','Fun fact: this scene is 100% code.','Hire the person who built the button.'];let tn=0,tt;
+function twist(){const f=$('#flash');f.style.transition='none';f.style.opacity=1;requestAnimationFrame(()=>{f.style.transition='opacity 1.2s';f.style.opacity=0});
+document.body.classList.add('glitch');setTimeout(()=>document.body.classList.remove('glitch'),1100);warp=1.4;document.body.classList.toggle('twist');
+toast.textContent=tw2[tn++%tw2.length];toast.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('show'),2600);
+document.documentElement.style.setProperty('--b',document.body.classList.contains('twist')?'#ffb347':'#63e9f5')}
+$('#twistBtn').onclick=twist;$('#name').onclick=twist;
+let kb='';addEventListener('keydown',e=>{kb=(kb+e.key.toLowerCase()).slice(-5);if(kb==='hello'){twist();warp=2.2}});
+$('#enquiry').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);location.href='mailto:gouthamilokaree@gmail.com?subject='+encodeURIComponent('Freelance enquiry: '+f.get('service'))+'&body='+encodeURIComponent('Name: '+f.get('name')+'\nEmail: '+f.get('email')+'\n\n'+f.get('details'));$('#status').textContent='Email draft requested. Please send it from your email app.'});
+</script></body></html>
